@@ -7,6 +7,8 @@ export interface ButtonProps {
 export interface InputProps {
     label: string;
     type?: string;
+    min?: number;
+    max?: number;
     placeholder: string;
     value: string;
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;

@@ -1,7 +1,7 @@
 import React from 'react';
 import AuthCard from './AuthCard';
 const ToggleTheme = React.lazy(() => import("shell/toggleTheme"));
-import { Heading } from '../reusable-component/Heading';
+import { Heading } from '../component/Heading';
 
 
 const RightCard = () => {

@@ -1,13 +1,18 @@
-import { useEffect } from "react";
-import useStore from "../store/useStore";
+import { useEffect } from 'react'
+import useStore from '../store/useStore'
 
-export default function ThemeProvider({ children }: any) {
-  const theme = useStore((s) => s.theme);
+export default function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const theme = useStore((s) => s.theme)
 
   useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle("dark", theme === "dark");
-  }, [theme]);
+    const root = document.documentElement
 
-  return children;
+    if (theme === 'dark') {
+      root.classList.add('dark')
+    } else {
+      root.classList.remove('dark')
+    }
+  }, [theme])
+
+  return <>{children}</>
 }

@@ -66,3 +66,32 @@ export interface PatientDetailProps {
   patient: Patient
   onBack: () => void
 }
+
+export type AddPatientProps = {
+  existingIds: Set<string>;
+  onCancel: () => void;
+  onSave: (patient: Patient) => Promise<void> | void;
+};
+
+export type AddPatientButtonProps = {
+  allPatients: Patient[];
+  addPatient: (p: Patient) => void;
+};
+
+export type PanelButtonProps = {
+  onClick?: () => void;
+  disabled?: boolean;
+  children: React.ReactNode;
+  variant?: "primary" | "ghost" | "icon";
+};
+
+export type PanelInputProps = {
+  label: string;
+  type?: string;
+  value: string | number;
+  placeholder?: string;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  error?: string;
+  min?: number;
+  max?: number;
+};

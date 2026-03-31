@@ -1,2 +1,27 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --sidebar-bg: #e5e7eb;
+  --sidebar-border: #e5e7eb;
+  --sidebar-text: #6b7280;
+  --sidebar-hover: #f3f4f6;
+  --page-bg: #f9fafb;        /* gray-50 */
+  --page-text: #111827;      /* gray-900 */
+}
+
+.dark {
+  --sidebar-bg: #0f172a;
+  --sidebar-border: #1f2937;
+  --sidebar-text: #9ca3af;
+  --sidebar-hover: #1f2937;
+  --page-bg: #030712;        /* gray-950 */
+  --page-text: #f9fafb;
+}
+
+/* Force page bg always */
+html, body, #root {
+  background-color: var(--page-bg);
+  color: var(--page-text);
+  min-height: 100vh;
+}

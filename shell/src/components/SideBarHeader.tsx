@@ -1,15 +1,27 @@
 import HealthcareLogo from "./HealthcareLogo";
 import { type SideBarOpenProps } from "../types/types";
+import NotificationBell from "./NotificationBell";
+
 
 const SideBarHeader: React.FC<SideBarOpenProps> = ({ sidebarOpen }) => {
+
     return (
-        <div className="flex items-center gap-3 px-3 h-13 border-b border-gray-200 dark:border-gray-800 shrink-0">
+        <div
+            style={{ borderColor: 'var(--sidebar-border)' }}
+            className="flex items-center px-4 gap-3 h-14 border-b shrink-0"
+        >
+            <div className="shrink-0">
             <HealthcareLogo />
+            </div>
             {sidebarOpen && (
-                <span className="text-sm font-semibold text-gray-900 dark:text-white whitespace-nowrap">
+                <span className="flex-1 text-sm font-semibold text-gray-900 dark:text-white whitespace-nowrap overflow-hidden">
                     HealthCare
                 </span>
             )}
+            
+            <div className="ml-auto shrink-0">
+                <NotificationBell />
+            </div>
         </div>
     )
 }

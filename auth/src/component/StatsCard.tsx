@@ -6,7 +6,7 @@ const StatsCard: React.FC<StatsProp> = ({ fig, label }) => {
             <div className="text-xl font-semibold text-blue-700 dark:text-emerald-500">
                 {fig}
             </div>
-            <div className="text-sm text-gray-600 dark:text-gray-900 text-center">
+            <div className="text-sm text-gray-600 dark:text-white text-center">
                 {label}
             </div>
         </div>

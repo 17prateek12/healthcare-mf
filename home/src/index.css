@@ -1,2 +1,2 @@
-@import "tailwindcss";
+@import "tailwindcss" layer(remote);
 @custom-variant dark (&:where(.dark, .dark *));

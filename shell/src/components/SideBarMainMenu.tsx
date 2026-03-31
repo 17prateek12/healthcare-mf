@@ -4,7 +4,7 @@ import type { SideBarMainMenuProps } from '../types/types';
 
 const SideBarMainMenu: React.FC<SideBarMainMenuProps> = ({sidebarOpen, NAV_ITEMS, handleNavClick}) => {
   return (
-    <nav className="flex-1 py-3 px-2 space-y-0.5 overflow-y-auto">
+    <nav className="flex-1 py-3 px-2 space-y-2 overflow-y-auto">
                         {NAV_ITEMS.map(({ label, path, icon }) => (
                             <NavLink
                                 key={path}

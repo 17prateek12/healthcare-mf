@@ -1,4 +1,4 @@
-import { Heading } from "../reusable-component/Heading"
+import { Heading } from "../component/Heading"
 import DataHolder from "./DataHolder"
 import { DescriptionCard } from "./DescriptionCard"
 

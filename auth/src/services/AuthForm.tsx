@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
-import Input from "../reusable-component/Input";
+import Input from "../component/Input";
 import { validateAuth } from "../utils/validateAuth";
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from "firebase/auth";
-import Button from "../reusable-component/Button";
+import Button from "../component/Button";
 
 interface Props {
     isLogin: boolean;

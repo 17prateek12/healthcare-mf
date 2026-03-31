@@ -20,51 +20,54 @@ const NAV_ITEMS = [
 ];
 
 export default function SideBarComponent() {
-    const user = useStore((s) => s.user);
-    const sidebarOpen = useStore((s) => s.sidebarOpen);
-    const toggleSidebar = useStore((s) => s.toggleSidebar);
-    const setSidebarOpen = useStore((s) => s.setSidebarOpen);
+  const user           = useStore((s) => s.user)
+  const sidebarOpen    = useStore((s) => s.sidebarOpen)
+  const toggleSidebar  = useStore((s) => s.toggleSidebar)
+  const setSidebarOpen = useStore((s) => s.setSidebarOpen)
 
-    const handleNavClick = () => {
-        if (window.innerWidth < 768) setSidebarOpen(false);
-    };
+  const handleNavClick = () => {
+    if (window.innerWidth < 768) setSidebarOpen(false)
+  }
 
-    return (
-        <>
-            {sidebarOpen && (
-                <div
-                    className="fixed inset-0 z-20 bg-black/40 md:hidden"
-                    onClick={() => setSidebarOpen(false)}
-                />
-            )}
+  return (
+    <>
+      {/* Mobile backdrop */}
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 z-20 bg-black/40 md:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
 
-            <aside className={`
-                fixed md:relative inset-y-0 left-0 z-30
-                flex flex-col shrink-0 h-full
-                dark:bg-[#0f172a] bg-white
-                border-r border-gray-200 dark:border-gray-800
-                transition-all duration-300 ease-in-out
-                ${sidebarOpen
-                    ? 'w-56 translate-x-0'
-                    : '-translate-x-full md:translate-x-0 w-0 md:w-14'
-                }
-                overflow-visible
-            `}>
+      {/* Desktop spacer — holds space in flex layout so content doesn't overlap */}
+      <div className={`
+        hidden md:block shrink-0 h-full
+        transition-all duration-300 ease-in-out
+        ${sidebarOpen ? 'w-56' : 'w-14'}
+      `} />
 
-                <SideBarToggleButton sidebarOpen={sidebarOpen} toggleSidebar={toggleSidebar} />
+      {/* Actual sidebar — always fixed */}
+      <aside
+        style={{ backgroundColor: 'var(--sidebar-bg)', borderColor: 'var(--sidebar-border)' }}
+        className={`
+          fixed inset-y-0 left-0 z-30
+          flex flex-col h-full
+          transition-all duration-300 ease-in-out
+          overflow-visible
+          ${sidebarOpen
+            ? 'w-56 translate-x-0'
+            : '-translate-x-full md:translate-x-0 md:w-14'
+          }
+        `}
+      >
+        <SideBarToggleButton sidebarOpen={sidebarOpen} toggleSidebar={toggleSidebar} />
 
-                {/* Inner content — needs overflow-hidden so content clips correctly */}
-                <div className="flex flex-col h-full overflow-hidden">
-
-                    {/* Header */}
-                    <SideBarHeader sidebarOpen={sidebarOpen} />
-                    {/* Nav */}
-                    <SideBarMainMenu sidebarOpen={sidebarOpen} NAV_ITEMS={NAV_ITEMS} handleNavClick={handleNavClick} />
-                    {/* Bottom */}
-                    <SideBarFooter sidebarOpen={sidebarOpen} user={user} />
-
-                </div>
-            </aside>
-        </>
-    );
+        <div className="flex flex-col w-full h-full overflow-hidden">
+          <SideBarHeader sidebarOpen={sidebarOpen} />
+          <SideBarMainMenu sidebarOpen={sidebarOpen} NAV_ITEMS={NAV_ITEMS} handleNavClick={handleNavClick} />
+          <SideBarFooter sidebarOpen={sidebarOpen} user={user} />
+        </div>
+      </aside>
+    </>
+  )
 }

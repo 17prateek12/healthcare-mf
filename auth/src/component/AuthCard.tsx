@@ -2,7 +2,6 @@ import { useState } from "react";
 import AuthForm from "../services/AuthForm";
 import useStore from "shell/store"
 import { auth } from "shell/firebase"
-import GoogleLogin from "./GoogleLogin";
 
 const AuthCard = () => {
     const setUser = useStore((s: any) => s.setUser);
@@ -29,8 +28,6 @@ const AuthCard = () => {
                         : "Already have an account? Login"}
                 </p>
             </div>
-            <hr className="border-gray-900 dark:border-gray-600" />
-            <GoogleLogin />
         </div>
     )
 }
