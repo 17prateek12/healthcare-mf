@@ -1,0 +1,9 @@
+shell/.env.local
+shell/.env
+home/.env.local
+home/.env
+analytics/.env.local
+analytics/.env
+patients/.env
+auth/.env   
+
