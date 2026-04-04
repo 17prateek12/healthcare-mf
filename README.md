@@ -38,9 +38,7 @@ A production-style **patient management and analytics platform** built with **Re
 ---
 
 ## High-Level Design (HLD)
-
-```
-![alt text](image.png)```
+![alt text](image.png)
 
 ### System Boundaries
 
