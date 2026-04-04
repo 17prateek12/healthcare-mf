@@ -17,13 +17,10 @@ export default function AddPatientButton({
   );
 
   const handleSave = async (patient: Patient) => {
-    // 1. Save patient first — this must always succeed
     addPatient(patient);
 
-    // 2. Close panel immediately — don't wait for notification
     setOpen(false);
 
-    // 3. Fire notification separately — if it fails, save is already done
     try {
       await notifyPatientAdded({
         patientId: patient.id,

@@ -14,12 +14,10 @@ export default function NotificationBell() {
 
   const unreadCount = notifications.filter((n) => !n.read).length;
 
-  // ⏱ last 24 hours filter
   const recentNotifications = notifications.filter(
     (n) => Date.now() - n.createdAt < 24 * 60 * 60 * 1000
   );
 
-  // ❌ close on outside click
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
       if (ref.current && !ref.current.contains(e.target as Node)) {
@@ -33,7 +31,6 @@ export default function NotificationBell() {
 
   return (
     <>
-      {/* 🔔 Bell Button */}
       <div className="relative">
         <button
           onClick={() => {
@@ -45,20 +42,19 @@ export default function NotificationBell() {
           🔔
 
           {unreadCount > 0 && (
-            <span className="absolute -top-1 -right-1 text-xs bg-red-500 text-white rounded-full px-1.5 py-0.5">
+            <span className="absolute -top-1 -right-1 text-xs bg-red-500 text-white rounded-full p-1.5 w-4 h-4 flex items-center justify-center">
               {unreadCount}
             </span>
           )}
         </button>
       </div>
 
-      {/* 📋 Notification Panel (FIXED RIGHT) */}
       {open && (
         <div
           ref={ref}
           className="
             fixed top-16 md:left-auto left-[20%]
-            w-60 max-w-[90vw]
+            w-60 max-w-[90vw] p-4
             bg-gray-300 dark:bg-gray-900
             border border-gray-200 dark:border-gray-700
             shadow-2xl rounded-xl

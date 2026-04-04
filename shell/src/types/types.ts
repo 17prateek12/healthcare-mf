@@ -60,10 +60,6 @@ export interface AppState {
     setTheme: (theme: Theme) => void;
     toggleTheme: () => void;
 
-    sidebarOpen: boolean;
-    toggleSidebar: () => void;
-    setSidebarOpen: (open: boolean) => void;
-
     allPatients: Patient[];
     addPatient: (patient: Patient) => void;
 
@@ -82,4 +78,9 @@ export interface AppState {
     setFilterOutcome: (o: string) => void;
     currentPage: number;
     setPage: (p: number) => void;
+}
+
+export interface SideBarProps {
+  sidebarOpen: boolean;
+  setSidebarOpen: (value: boolean) => void;
 }

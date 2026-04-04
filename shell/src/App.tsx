@@ -6,20 +6,20 @@ import useStore from "./store/useStore";
 import { useEffect } from "react";
 
 function App() {
-    const hydrate = useStore((s) => s.hydrateNotifications);
+  const hydrate = useStore((s) => s.hydrateNotifications);
 
-    useEffect(() => {
-      hydrate();
-    }, [hydrate]);
-    return (
-      <AuthProvider>
-        <BrowserRouter>
-          <ThemeProvider>
-            <AppRoutes />
-          </ThemeProvider>
-        </BrowserRouter>
-      </AuthProvider>
-    );
-  }
+  useEffect(() => {
+    hydrate();
+  }, [hydrate]);
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <ThemeProvider>
+          <AppRoutes />
+        </ThemeProvider>
+      </BrowserRouter>
+    </AuthProvider>
+  );
+}
 
 export default App;

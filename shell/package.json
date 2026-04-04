@@ -14,7 +14,6 @@
     "@module-federation/vite": "^1.13.5",
     "@originjs/vite-plugin-federation": "^1.4.1",
     "@tailwindcss/vite": "^4.2.2",
-    "axios": "^1.13.6",
     "firebase": "^12.11.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",

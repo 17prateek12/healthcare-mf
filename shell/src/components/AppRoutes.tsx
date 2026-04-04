@@ -5,9 +5,9 @@ import { PublicRoute } from "../service/PublicRoute";
 import { ProtectedRoute } from "../service/ProtectedRoute";
 import Layout from "./Layout";
 
-const LoginPage     = lazy(() => import('auth/App'));
-const HomePage      = lazy(() => import('home/App'));
-const PatientsPage  = lazy(() => import('patients/App'));
+const LoginPage = lazy(() => import('auth/App'));
+const HomePage = lazy(() => import('home/App'));
+const PatientsPage = lazy(() => import('patients/App'));
 const AnalyticsPage = lazy(() => import('analytics/App'));
 
 export function AppRoutes() {
@@ -23,9 +23,9 @@ export function AppRoutes() {
           <ProtectedRoute><Layout /></ProtectedRoute>
         }>
           <Route index element={<Navigate to="/dashboard" replace />} />
-          <Route path="dashboard"  element={<HomePage />} />
-          <Route path="patients"   element={<PatientsPage />} />
-          <Route path="analytics"  element={<AnalyticsPage />} />
+          <Route path="dashboard" element={<HomePage />} />
+          <Route path="patients" element={<PatientsPage />} />
+          <Route path="analytics" element={<AnalyticsPage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/dashboard" replace />} />

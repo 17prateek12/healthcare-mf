@@ -29,7 +29,6 @@ const useStore = create<AppState>((set, get) => ({
 
     notifications: [],
 
-    // ✅ Add notification
     addNotification: (n) => {
         const updated = [n, ...get().notifications];
 
@@ -38,7 +37,6 @@ const useStore = create<AppState>((set, get) => ({
         localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
     },
 
-    // ✅ Mark all read
     markAllRead: () => {
         const updated = get().notifications.map((n) => ({
             ...n,
@@ -50,7 +48,6 @@ const useStore = create<AppState>((set, get) => ({
         localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
     },
 
-    // ✅ Load + cleanup (24hr)
     hydrateNotifications: () => {
         try {
             const raw = localStorage.getItem(STORAGE_KEY);
@@ -70,12 +67,6 @@ const useStore = create<AppState>((set, get) => ({
             console.warn("Failed to load notifications", err);
         }
     },
-
-    sidebarOpen: window.innerWidth >= 768,
-    toggleSidebar: () => set((state) => ({ sidebarOpen: !state.sidebarOpen })),
-    setSidebarOpen: (sidebarOpen) => set({ sidebarOpen }),
-
-
 
     viewMode: 'grid',
     setViewMode: (viewMode) => set({ viewMode }),

@@ -8,33 +8,33 @@ const PatientDetail = memo(({ patient, onBack }: PatientDetailProps) => {
   )
 
   const details: [string, string][] = [
-    ['Patient ID',     `#${patient.id.padStart(4,'0')}`],
-    ['Age',            `${patient.age} years`],
-    ['Gender',         patient.gender],
-    ['Condition',      patient.condition],
-    ['Procedure',      patient.procedure],
-    ['Cost',           `$${patient.cost.toLocaleString()}`],
+    ['Patient ID', `#${patient.id.padStart(4, '0')}`],
+    ['Age', `${patient.age} years`],
+    ['Gender', patient.gender],
+    ['Condition', patient.condition],
+    ['Procedure', patient.procedure],
+    ['Cost', `$${patient.cost.toLocaleString()}`],
     ['Length of stay', `${patient.lengthOfStay} days`],
-    ['Readmission',    patient.readmission ? 'Yes' : 'No'],
-    ['Outcome',        patient.outcome],
+    ['Readmission', patient.readmission ? 'Yes' : 'No'],
+    ['Outcome', patient.outcome],
   ]
 
   const timeline: { color: string; label: string; desc: string }[] = [
-    { color: 'bg-emerald-500', label: 'Admitted',   desc: `${patient.condition} diagnosis confirmed` },
-    { color: 'bg-blue-500',    label: 'Procedure',  desc: `${patient.procedure} performed` },
+    { color: 'bg-emerald-500', label: 'Admitted', desc: `${patient.condition} diagnosis confirmed` },
+    { color: 'bg-blue-500', label: 'Procedure', desc: `${patient.procedure} performed` },
     ...(patient.readmission ? [{ color: 'bg-orange-500', label: 'Readmission', desc: 'Follow-up required' }] : []),
     { color: 'bg-emerald-500', label: 'Discharged', desc: `Outcome: ${patient.outcome} · Day ${patient.lengthOfStay}` },
   ]
 
   return (
-    <div className="p-6 space-y-6 max-w-4xl">
+    <div className="p-6 space-y-6 max-w-full">
 
       <button
         onClick={onBack}
         className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
       >
         <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7"/>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
         </svg>
         Back to patients
       </button>
@@ -48,7 +48,7 @@ const PatientDetail = memo(({ patient, onBack }: PatientDetailProps) => {
             </div>
             <div>
               <h1 className="text-lg font-semibold text-gray-900 dark:text-white">
-                Patient #{patient.id.padStart(4,'0')}
+                Patient #{patient.id.padStart(4, '0')}
               </h1>
               <p className="text-sm text-gray-500 dark:text-gray-400">
                 {patient.age} years old · {patient.gender} · Admitted {patient.lengthOfStay} days
@@ -69,7 +69,7 @@ const PatientDetail = memo(({ patient, onBack }: PatientDetailProps) => {
             </div>
           </div>
           <div className="text-right text-sm text-gray-500 dark:text-gray-400">
-            <p>ID: {patient.id.padStart(4,'0')}</p>
+            <p>ID: {patient.id.padStart(4, '0')}</p>
             <p>Satisfaction: {patient.satisfaction}/5</p>
           </div>
         </div>
@@ -80,7 +80,7 @@ const PatientDetail = memo(({ patient, onBack }: PatientDetailProps) => {
         {([
           { label: 'Treatment cost', value: `$${patient.cost.toLocaleString()}` },
           { label: 'Length of stay', value: `${patient.lengthOfStay} days` },
-          { label: 'Satisfaction',   value: `${patient.satisfaction} / 5` },
+          { label: 'Satisfaction', value: `${patient.satisfaction} / 5` },
         ] as { label: string; value: string }[]).map(({ label, value }) => (
           <div key={label} className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4 text-center">
             <p className="text-2xl font-bold text-gray-900 dark:text-white">{value}</p>
@@ -117,7 +117,7 @@ const PatientDetail = memo(({ patient, onBack }: PatientDetailProps) => {
               <span className="text-base font-normal text-gray-500">out of 5</span>
             </p>
             <div className="flex gap-1 mt-2">
-              {[1,2,3,4,5].map(i => (
+              {[1, 2, 3, 4, 5].map(i => (
                 <div key={i} className={`h-2 flex-1 rounded-full ${i <= patient.satisfaction ? 'bg-emerald-500' : 'bg-gray-200 dark:bg-gray-700'}`} />
               ))}
             </div>

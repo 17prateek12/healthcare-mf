@@ -45,7 +45,7 @@ export default function DashBoard() {
       <Header lineOne={`${greeting}, ${email}`} label="Here's what's happening across your patient records today" />
 
       {/* Stat cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))' }}>
         <StatCard
           label="Total patients" value={stats.total.toLocaleString()}
           sub="All records loaded"
@@ -69,12 +69,12 @@ export default function DashBoard() {
       </div>
 
       {/* Bottom grid */}
-      <div className="grid lg:grid-cols-2 gap-6">
+      <div className="grid gap-6 md:grid-cols-2 grid-cols-1">
         <RecentPatients patients={stats.recent} />
         <div className="space-y-4">
           <OutcomeBreakdown byOutcome={stats.byOutcome} total={stats.total} />
           <TopConditions byCondition={stats.byCondition} />
-        </div>
+        </div> 
       </div>
 
     </div>
