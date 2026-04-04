@@ -1,6 +1,6 @@
 import { useMemo, useCallback, useState, useEffect } from 'react';
 import useStore from 'shell/store';
-import { type Patient } from '../types/types';
+import type { Patient } from 'shell/patientTypes';
 import { useInfinitePatients } from '../hooks/useInfinitePatients';
 import ViewToggle from '../components/ViewToggle';
 import PatientFilters from '../components/PatientFilters';

@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import type { AddPatientProps, Patient } from "../types/types";
+import type { AddPatientProps } from "../types/types";
+import type { Patient } from "shell/patientTypes";
 import PanelButton from "./PanelButton";
 import PanelInput from "./PanelInput";
 

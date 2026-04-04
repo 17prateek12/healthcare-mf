@@ -1,6 +1,7 @@
 import { memo } from 'react'
 import useStore from 'shell/store'
-import { type Patient, OUTCOME_STYLES, type PatientDetailProps } from '../types/types'
+import { OUTCOME_STYLES, type PatientDetailProps } from '../types/types'
+import type { Patient } from 'shell/patientTypes'
 
 const PatientDetail = memo(({ patient, onBack }: PatientDetailProps) => {
   const avgSat = useStore((s: { allPatients: Patient[] }) =>

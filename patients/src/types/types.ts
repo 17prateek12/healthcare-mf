@@ -1,15 +1,4 @@
-export interface Patient {
-  id: string
-  age: number
-  gender: string
-  condition: string
-  procedure: string
-  cost: number
-  lengthOfStay: number
-  readmission: boolean
-  outcome: string
-  satisfaction: number
-}
+import type { Patient } from 'shell/patientTypes'
 
 export const OUTCOME_STYLES: Record<string, string> = {
   Recovered: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400',

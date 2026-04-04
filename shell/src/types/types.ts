@@ -1,15 +1,16 @@
 import type { MouseEventHandler } from "react";
+import type { User } from "firebase/auth";
+import type { Patient } from "./patient";
 
-interface SideBarUser {
-    email: string | null;
-}
+export type { Patient } from "./patient";
 
 export interface SideBarOpenProps {
     sidebarOpen: boolean;
 }
 
+
 export interface SideBarFooterProps extends SideBarOpenProps {
-    user: SideBarUser,
+    user: User | null;
 }
 
 interface NAV_ITEMSPROPS {
@@ -27,19 +28,6 @@ export interface SideBarToggleButtonProps extends SideBarOpenProps {
     toggleSidebar: MouseEventHandler
 }
 
-export interface Patient {
-    id: string;
-    age: number;
-    gender: string;
-    condition: string;
-    procedure: string;
-    cost: number;
-    lengthOfStay: number;
-    readmission: boolean;
-    outcome: string;
-    satisfaction: number;
-}
-
 export type NotificationItem = {
     id: string;
     title: string;
@@ -52,10 +40,10 @@ export type NotificationItem = {
 export type Theme = "light" | "dark";
 
 export interface AppState {
-    user: any;
+    user: User | null;
     loading: boolean;
-    setUser: (user: any) => void;
-    setLoading: (val: any) => void;
+    setUser: (user: User | null) => void;
+    setLoading: (val: boolean) => void;
     theme: Theme;
     setTheme: (theme: Theme) => void;
     toggleTheme: () => void;
@@ -64,9 +52,9 @@ export interface AppState {
     addPatient: (patient: Patient) => void;
 
     notifications: NotificationItem[];
-  addNotification: (n: NotificationItem) => void;
-  markAllRead: () => void;
-  hydrateNotifications: () => void;
+    addNotification: (n: NotificationItem) => void;
+    markAllRead: () => void;
+    hydrateNotifications: () => void;
 
     viewMode: 'grid' | 'list';
     setViewMode: (mode: 'grid' | 'list') => void;
@@ -81,6 +69,6 @@ export interface AppState {
 }
 
 export interface SideBarProps {
-  sidebarOpen: boolean;
-  setSidebarOpen: (value: boolean) => void;
+    sidebarOpen: boolean;
+    setSidebarOpen: (value: boolean) => void;
 }

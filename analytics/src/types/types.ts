@@ -1,16 +1,3 @@
-export interface Patient {
-  id: string
-  age: number
-  gender: string
-  condition: string
-  procedure: string
-  cost: number
-  lengthOfStay: number
-  readmission: boolean
-  outcome: string
-  satisfaction: number
-}
-
 export const OUTCOME_COLORS: Record<string, string> = {
   Recovered: 'bg-emerald-500',
   Stable:    'bg-blue-500',

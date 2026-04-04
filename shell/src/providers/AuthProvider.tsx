@@ -4,8 +4,8 @@ import useStore from "../store/useStore";
 import { onAuthStateChanged, getRedirectResult } from "firebase/auth";
 
 
-export default function AuthProvider({ children }: any) {
-  const setUser    = useStore((s) => s.setUser);
+export default function AuthProvider({ children }: React.PropsWithChildren) {
+  const setUser = useStore((s) => s.setUser);
   const setLoading = useStore((s) => s.setLoading);
 
   useEffect(() => {

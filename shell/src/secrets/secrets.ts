@@ -8,6 +8,4 @@ const secret =  {
     FIREBASE_MEASUREMENT_ID: import.meta.env.VITE_APP_FIREBASE_MEASUREMENT_ID,
 }
 
-console.log(import.meta.env)
-
 export default secret;

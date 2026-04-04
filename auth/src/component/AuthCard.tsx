@@ -2,9 +2,10 @@ import { useState } from "react";
 import AuthForm from "../services/AuthForm";
 import useStore from "shell/store"
 import { auth } from "shell/firebase"
+import type { User } from "firebase/auth";
 
 const AuthCard = () => {
-    const setUser = useStore((s: any) => s.setUser);
+    const setUser = useStore((s: { setUser: (user: User | null) => void }) => s.setUser);
     const [isLogin, setIsLogin] = useState(true);
 
     return (

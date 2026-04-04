@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import useStore from 'shell/store'
-import { type Patient } from '../types/types'
+import type { Patient } from 'shell/patientTypes'
 import StatCard from '../components/StatCard'
 import PatientsByCondition from '../components/PatientsByCondition'
 import OutcomeDistribution from '../components/OutcomeDistribution'

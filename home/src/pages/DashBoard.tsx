@@ -1,15 +1,16 @@
 import { useMemo } from 'react'
 import useStore from 'shell/store'
-import { type Patient } from '../types/types'
+import type { Patient } from 'shell/patientTypes'
 import StatCard from '../components/StatCard'
 import RecentPatients from '../components/RecentPatients'
 import OutcomeBreakdown from '../components/OutcomeBreakdown'
 import TopConditions from '../components/TopConditions'
 import Header from '../components/Header'
+import type { User } from 'firebase/auth'
 
 export default function DashBoard() {
   const allPatients = useStore((s: { allPatients: Patient[] }) => s.allPatients)
-  const user = useStore((s: { user: any }) => s.user)
+  const user = useStore((s: { user: User | null }) => s.user)
 
   const stats = useMemo(() => {
     const total = allPatients.length
@@ -74,7 +75,7 @@ export default function DashBoard() {
         <div className="space-y-4">
           <OutcomeBreakdown byOutcome={stats.byOutcome} total={stats.total} />
           <TopConditions byCondition={stats.byCondition} />
-        </div> 
+        </div>
       </div>
 
     </div>

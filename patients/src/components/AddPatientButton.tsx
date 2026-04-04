@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import type { Patient, AddPatientButtonProps } from "../types/types";
+import type { AddPatientButtonProps } from "../types/types";
+import type { Patient } from "shell/patientTypes";
 import AddPatientPanel from "./AddPatientPanel";
 import { notifyPatientAdded } from "shell/notifications";
 import PanelButton from "./PanelButton";

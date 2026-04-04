@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import useStore from "shell/store";
 import StatsCard from "../component/StatsCard";
-import { type Patient } from "../types/types";
+import type { Patient } from "shell/patientTypes";
 
 
 const DataHolder = () => {

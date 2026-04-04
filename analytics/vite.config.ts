@@ -19,7 +19,7 @@ export default defineConfig(({ mode }) => {
         shell: `${env.VITE_SHELL_REMOTE}/assets/remoteEntry.js`,
         home: `${env.VITE_HOME_REMOTE}/assets/remoteEntry.js`,
       },
-      shared: ['react', 'react-dom', 'zustand'],
+      shared: ['react', 'react-dom', 'zustand', 'firebase/app', 'firebase/auth'],
     }),
   ],
   build: { target: 'esnext', minify: false, cssCodeSplit: false },

@@ -1,5 +1,6 @@
 import { memo } from 'react'
-import { type RecentPatientsProps, OUTCOME_STYLES, type Patient } from '../types/types'
+import { type RecentPatientsProps, OUTCOME_STYLES} from '../types/types'
+import type { Patient } from 'shell/patientTypes'
 
 const RecentPatients = memo(({ patients }: RecentPatientsProps) => (
   <div className="dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 max-w-full">

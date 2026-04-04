@@ -17,12 +17,12 @@ export default defineConfig(({ mode }) => {
       },
       remotes: {
         shell: `${env.VITE_SHELL_REMOTE}/assets/remoteEntry.js`,
-        home:  `${env.VITE_HOME_REMOTE}/assets/remoteEntry.js`, // ← keep only if you import from home
+        home:  `${env.VITE_HOME_REMOTE}/assets/remoteEntry.js`,
       },
-      shared: ['react', 'react-dom', 'zustand'],
+      shared: ['react', 'react-dom', 'zustand', 'firebase/app', 'firebase/auth'],
     }),
   ],
-  build: { target: 'esnext', minify: false, cssCodeSplit: false },
+  build: { target: 'esnext',  minify: false, cssCodeSplit: false },
   server: { port: Number(env.VITE_PORT) || 3004, fs: { strict: false } },
   preview: { port: Number(env.VITE_PORT) || 3004, strictPort: true },
 }})

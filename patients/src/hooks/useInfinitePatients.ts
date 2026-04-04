@@ -1,5 +1,5 @@
 import { useState, useMemo, useCallback } from 'react'
-import { type Patient } from '../types/types'
+import type {  Patient } from 'shell/patientTypes'
 
 const PAGE_SIZE = import.meta.env.VITE_APP_PAGE_NUMBER;
 

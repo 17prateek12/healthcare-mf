@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
 import Input from "../component/Input";
 import { validateAuth } from "../utils/validateAuth";
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from "firebase/auth";
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword, type User } from "firebase/auth";
 import Button from "../component/Button";
 
 interface Props {
     isLogin: boolean;
     auth: any;
-    setUser: (user: any) => void
+    setUser: (user: User | null) => void
 }
 
 const AuthForm: React.FC<Props> = ({ isLogin, auth, setUser }) => {
