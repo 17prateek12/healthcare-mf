@@ -1,13 +1,14 @@
 import { type Headers } from "../types/types";
+import TypingText from "./TypingText";
 
-const Header: React.FC<Headers> = ({lineOne, label}) => {
+const Header: React.FC<Headers> = ({ lineOne, label }) => {
   return (
     <header>
-      <h1 className="text-xl font-semibold text-gray-900 dark:text-white">
-        {lineOne}
+      <h1 className="text-2xl font-semibold">
+        <TypingText text={lineOne} />
       </h1>
-      <p className="text-sm text-gray-500 dark:text-gray-400">
-        {label}
+      <p className="text-sm text-gray-500">
+        <TypingText text={label} speed={18} />
       </p>
     </header>
   )

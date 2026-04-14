@@ -6,6 +6,7 @@ import federation from '@originjs/vite-plugin-federation'
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd());
   return {
+    appType: 'spa',
     plugins: [
       react(),
       tailwindcss(),

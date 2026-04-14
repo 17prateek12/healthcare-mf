@@ -6,22 +6,24 @@ import federation from '@originjs/vite-plugin-federation'
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd());
   return {
-  plugins: [
-    react(),
-    tailwindcss(),
-    federation({
-      name: 'auth',
-      filename: 'remoteEntry.js',
-      exposes: {
-        './App': './src/App.tsx',
-      },
-      remotes: {
-        shell: `${env.VITE_SHELL_REMOTE}/assets/remoteEntry.js`,
-      },
-      shared: ['react', 'react-dom', 'zustand', 'firebase/app', 'firebase/auth'],
-    }),
-  ],
-  build: { target: 'esnext',  minify: false, cssCodeSplit: false },
-  server: { port: Number(env.VITE_PORT) || 3001, fs: { strict: false } },
-  preview: { port: Number(env.VITE_PORT) || 3001, strictPort: true },
-}})
+    appType: 'spa',
+    plugins: [
+      react(),
+      tailwindcss(),
+      federation({
+        name: 'auth',
+        filename: 'remoteEntry.js',
+        exposes: {
+          './App': './src/App.tsx',
+        },
+        remotes: {
+          shell: `${env.VITE_SHELL_REMOTE}/assets/remoteEntry.js`,
+        },
+        shared: ['react', 'react-dom', 'zustand', 'firebase/app', 'firebase/auth'],
+      }),
+    ],
+    build: { target: 'esnext', minify: false, cssCodeSplit: false },
+    server: { port: Number(env.VITE_PORT) || 3001, fs: { strict: false } },
+    preview: { port: Number(env.VITE_PORT) || 3001, strictPort: true },
+  }
+})
